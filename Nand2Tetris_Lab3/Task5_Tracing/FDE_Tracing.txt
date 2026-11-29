@@ -1,0 +1,100 @@
+
+TASK 5 – FETCH, DECODE AND EXECUTE (FDE)
+
+The CPU executes instructions in three main stages:
+
+1. FETCH:
+   The CPU uses the Program Counter (PC) to fetch the next instruction from ROM.
+
+2. DECODE:
+   The CPU identifies the instruction type and determines which operation must be performed.
+
+3. EXECUTE:
+   The CPU performs the operation and updates the required registers or memory.
+
+The Program Counter (PC) normally increases by 1 after each instruction.
+
+SAMPLE HACK ASSEMBLY PROGRAM
+
+Instruction 1: @5
+Instruction 2: D=A
+Instruction 3: @0
+Instruction 4: M=D
+
+Purpose:
+The program loads the value 5 into the D register and then selects RAM address 0.
+
+INITIAL CPU STATE
+
+A = 0
+D = 0
+PC = 0
+RAM[0] = 0
+RAM[5] = 0
+
+MANUAL TRACE OF THREE CONSECUTIVE INSTRUCTIONS
+
+Instruction 1: @5
+
+FETCH:
+The CPU fetches @5 from ROM address 0.
+
+DECODE:
+It identifies an A-instruction with value 5.
+
+EXECUTE:
+The A register is loaded with 5.
+
+Result:
+A = 5
+D = 0
+M = 0
+PC = 1
+
+
+Instruction 2: D=A
+
+FETCH:
+The CPU fetches D=A from ROM address 1.
+
+DECODE:
+It identifies a C-instruction that copies A into D.
+
+EXECUTE:
+D receives the value stored in A, which is 5.
+
+Result:
+A = 5
+D = 5
+M = 0
+PC = 2
+
+
+Instruction 3: @0
+
+FETCH:
+The CPU fetches @0 from ROM address 2.
+
+DECODE:
+It identifies an A-instruction with value 0.
+
+EXECUTE:
+The A register is loaded with 0.
+
+Result:
+A = 0
+D = 5
+M = 0
+PC = 3
+
+CONCLUSION
+
+The Fetch, Decode and Execute cycle explains how the Hack CPU processes instructions.
+
+After executing three consecutive instructions:
+- A register = 0
+- D register = 5
+- RAM[0] = 0
+- PC = 3
+
+This trace demonstrates how the CPU fetches instructions, decodes them and executes the required operations while updating its registers and Program Counter.

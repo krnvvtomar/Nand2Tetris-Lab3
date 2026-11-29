@@ -1,0 +1,132 @@
+
+TASK 2 – BINARY ENCODING
+
+The Hack computer uses 16-bit binary instructions.
+
+There are two types of instructions:
+
+1. A-instruction: Starts with 0.
+   Format: 0vvvvvvvvvvvvvvv
+
+2. C-instruction: Starts with 111.
+   Format: 111accccccdddjjj
+
+The following programs show the conversion of Hack assembly instructions into 16-bit binary machine code.
+
+Example 1: A-instruction
+
+Assembly instruction: @21
+
+Binary encoding:
+0000000000010101
+
+Explanation:
+The first bit is 0, which identifies an A-instruction.
+The remaining 15 bits represent the decimal value 21.
+
+Example 2: C-instruction
+
+Assembly instruction: D=A
+
+Binary encoding:
+1110110000010000
+
+Breakdown:
+111 = C-instruction
+0110000 = Computation (A)
+010 = Destination (D)
+000 = Jump (No jump)
+
+Therefore:
+111 + 0110000 + 010 + 000
+= 1110110000010000
+
+Example 3: C-instruction
+
+Assembly instruction: D=D+M
+
+Binary encoding:
+1111000010010000
+
+Breakdown:
+111 = C-instruction
+1000010 = Computation (D+M)
+010 = Destination (D)
+000 = Jump (No jump)
+
+Therefore:
+111 + 1000010 + 010 + 000
+= 1111000010010000
+
+PROGRAM 1: ARITHMETIC OPERATIONS
+
+Assembly instruction       Binary machine code
+
+@10                        0000000000001010
+D=A                        1110110000010000
+@R0                        0000000000000000
+M=D                        1110001100001000
+
+@5                         0000000000000101
+D=A                        1110110000010000
+@R1                        0000000000000001
+M=D                        1110001100001000
+
+@R0                        0000000000000000
+D=M                        1111110000010000
+@R1                        0000000000000001
+D=D+M                      1111000010010000
+@R2                        0000000000000010
+M=D                        1110001100001000
+
+@R0                        0000000000000000
+D=M                        1111110000010000
+@R1                        0000000000000001
+D=D-M                      1111010011010000
+@R3                        0000000000000011
+M=D                        1110001100001000
+
+(END)                      Label – no machine code
+@END                       0000000000010100
+0;JMP                      1110101010000111
+
+RESULT:
+R0 = 10
+R1 = 5
+R2 = 15
+R3 = 5
+
+
+PROGRAM 2: CONDITIONAL BRANCHING
+
+Assembly instruction       Binary machine code
+
+@10                        0000000000001010
+D=A                        1110110000010000
+@5                         0000000000000101
+D=D-A                      1110010011010000
+@POSITIVE                  0000000000001010
+D;JGT                      1110001100000001
+
+@2                         0000000000000010
+M=0                        1110101010001000
+@END                       0000000000001100
+0;JMP                      1110101010000111
+
+(POSITIVE)                 Label – no machine code
+@2                         0000000000000010
+M=1                        1110111111001000
+
+(END)                      Label – no machine code
+@END                       0000000000001100
+0;JMP                      1110101010000111
+
+RESULT:
+R2 = 1
+
+Explanation:
+The program compares 10 and 5.
+Since 10 is greater than 5, the JGT condition is true.
+The program jumps to POSITIVE and stores 1 in R2.
+
+
